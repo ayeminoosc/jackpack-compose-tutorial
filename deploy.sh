@@ -1,0 +1,1 @@
+scp -r index.html styles.css data.js game.js chapters ayeminoo@macmini:/Volumes/MyRaidDisk/data/sites/jackpack-compose-tutorial/

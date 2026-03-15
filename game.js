@@ -135,6 +135,7 @@ class ComposeQuest {
         document.getElementById('quiz-content').innerHTML = quizContent;
         document.getElementById('submit-quiz-btn').disabled = true;
         document.getElementById('submit-quiz-btn').textContent = 'Check Answer';
+        document.getElementById('submit-quiz-btn').dataset.checked = 'false';
         this.showScreen('quiz-screen');
     }
     
