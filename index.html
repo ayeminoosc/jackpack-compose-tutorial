@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jetpack Compose Quest - Learn by Playing!</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header class="game-header">
+            <div class="logo">🚀 Jetpack Compose Quest</div>
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="stat-icon">⭐</span>
+                    <span id="total-points">0</span> XP
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">🔥</span>
+                    <span id="streak">0</span> Day Streak
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">🏆</span>
+                    Level <span id="level">1</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <nav class="chapter-nav">
+                <h3>📚 Chapters</h3>
+                <div id="chapter-list"></div>
+            </nav>
+
+            <section class="content-area" id="content-area">
+                <div id="welcome-screen" class="screen active">
+                    <div class="welcome-hero">
+                        <div class="floating-icons">
+                            <span>🎯</span><span>⚡</span><span>🎨</span><span>🔧</span><span>🚀</span>
+                        </div>
+                        <h1>Welcome, Future Android Developer!</h1>
+                        <p>Master Jetpack Compose through interactive challenges, quizzes, and hands-on coding exercises.</p>
+                        <div class="welcome-features">
+                            <div class="feature">
+                                <span class="feature-icon">🎮</span>
+                                <span>Learn by Playing</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✍️</span>
+                                <span>Code Challenges</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">🏅</span>
+                                <span>Earn Badges</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">📈</span>
+                                <span>Track Progress</span>
+                            </div>
+                        </div>
+                        <button id="start-btn" class="btn-primary btn-large">Start Your Journey! 🚀</button>
+                    </div>
+                </div>
+
+                <div id="lesson-screen" class="screen">
+                    <div class="lesson-container">
+                        <div class="lesson-header">
+                            <div class="lesson-progress">
+                                <span id="lesson-step">1</span>/<span id="lesson-total">5</span>
+                            </div>
+                            <h2 id="lesson-title"></h2>
+                            <div class="progress-bar">
+                                <div id="lesson-progress-fill" class="progress-fill"></div>
+                            </div>
+                        </div>
+                        <div id="lesson-content" class="lesson-content"></div>
+                        <div class="lesson-navigation">
+                            <button id="prev-btn" class="btn-secondary">← Previous</button>
+                            <button id="next-btn" class="btn-primary">Next →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="quiz-screen" class="screen">
+                    <div class="quiz-container">
+                        <div class="quiz-header">
+                            <h2>🎯 Quiz Time!</h2>
+                            <div class="quiz-score">
+                                <span id="quiz-current">0</span>/<span id="quiz-total">3</span> Correct
+                            </div>
+                        </div>
+                        <div id="quiz-content" class="quiz-content"></div>
+                        <div class="quiz-navigation">
+                            <button id="submit-quiz-btn" class="btn-primary" disabled>Check Answer</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="code-screen" class="screen">
+                    <div class="code-container">
+                        <div class="code-header">
+                            <h2>💻 Code Challenge</h2>
+                            <div class="code-hints">
+                                <button id="hint-btn" class="btn-hint">💡 Hint (-5 XP)</button>
+                            </div>
+                        </div>
+                        <div id="code-challenge" class="code-challenge"></div>
+                        <div class="code-workspace">
+                            <div class="editor-section">
+                                <div class="editor-header">
+                                    <span>📝 Your Code</span>
+                                    <button id="reset-code-btn" class="btn-icon">🔄 Reset</button>
+                                </div>
+                                <textarea id="code-editor" spellcheck="false"></textarea>
+                            </div>
+                            <div class="preview-section">
+                                <div class="preview-header">📱 Preview</div>
+                                <div id="preview-area" class="preview-area"></div>
+                            </div>
+                        </div>
+                        <div class="code-navigation">
+                            <button id="run-code-btn" class="btn-secondary">▶ Run Code</button>
+                            <button id="submit-code-btn" class="btn-primary" disabled>✓ Submit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="complete-screen" class="screen">
+                    <div class="complete-container">
+                        <div class="complete-animation">
+                            <span>🎉</span>
+                        </div>
+                        <h2>Chapter Complete!</h2>
+                        <div class="complete-stats">
+                            <div class="complete-stat">
+                                <span class="complete-stat-value" id="earned-xp">+50</span>
+                                <span class="complete-stat-label">XP Earned</span>
+                            </div>
+                            <div class="complete-stat">
+                                <span class="complete-stat-value" id="accuracy">100%</span>
+                                <span class="complete-stat-label">Accuracy</span>
+                            </div>
+                        </div>
+                        <div id="badge-earned" class="badge-earned"></div>
+                        <div class="complete-actions">
+                            <button id="next-chapter-btn" class="btn-primary btn-large">Next Chapter →</button>
+                            <button id="back-to-menu-btn" class="btn-secondary">Back to Menu</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="achievement-popup" class="achievement-popup">
+            <div class="achievement-content">
+                <span class="achievement-icon">🏆</span>
+                <span class="achievement-text"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chapter data files -->
+    <script src="chapters/chapter-01.js"></script>
+    <script src="chapters/chapter-02.js"></script>
+    <script src="chapters/chapter-03.js"></script>
+    <script src="chapters/chapter-04.js"></script>
+    <script src="chapters/chapter-05.js"></script>
+    <script src="chapters/chapter-06.js"></script>
+    <script src="chapters/chapter-07.js"></script>
+    <script src="chapters/chapter-08.js"></script>
+    <script src="chapters/chapter-09.js"></script>
+    <script src="chapters/chapter-10.js"></script>
+    <script src="chapters/chapter-11.js"></script>
+    <script src="chapters/chapter-12.js"></script>
+    <script src="chapters/chapter-13.js"></script>
+    <script src="chapters/chapter-14.js"></script>
+    <script src="chapters/chapter-15.js"></script>
+    
+    <!-- Main data and game logic -->
+    <script src="data.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
